@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  
+  --color-app-bg: rgb(238, 242, 255);
+  --color-app-accent: rgb(27, 79, 216);
+  --color-app-accent-hover: rgb(20, 64, 176);
+  --color-app-ink: rgb(26, 26, 26);
+  --color-app-muted: rgb(74, 74, 74);
+  --color-app-label: rgb(136, 133, 128);
+  --color-app-border: rgb(208, 217, 240);
+  --color-app-placeholder: rgb(176, 184, 208);
+}
+
+@layer base {
+  body {
+    @apply bg-app-bg text-app-ink font-serif antialiased;
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23888580' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+}
+
+@layer utilities {
+  @media print {
+    .no-export, 
+    form, 
+    header, 
+    footer,
+    button,
+    [role="button"],
+    section:first-of-type,
+    .sparkle-bg {
+      display: none !important;
+    }
+    
+    body {
+      background-color: white !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .print-container {
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: white !important;
+      width: 100% !important;
+    }
+
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+}
